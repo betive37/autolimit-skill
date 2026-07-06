@@ -1,0 +1,21 @@
+{
+  "name": "autolimit",
+  "displayName": "Autolimit Channel",
+  "version": "0.1.0",
+  "description": "Auto-resume Claude Code after a usage limit: a StopFailure hook parses the reset time from the limit error, and a channel MCP server injects a resume message into the live session once the limit lifts.",
+  "author": {
+    "name": "betive37",
+    "url": "https://github.com/betive37"
+  },
+  "homepage": "https://github.com/betive37/autolimit",
+  "repository": "https://github.com/betive37/autolimit",
+  "license": "MIT",
+  "keywords": ["usage-limit", "rate-limit", "auto-resume", "channel", "hooks"],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json",
+  "channels": [
+    {
+      "server": "autolimit"
+    }
+  ]
+}

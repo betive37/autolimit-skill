@@ -1,0 +1,15 @@
+{
+  "name": "autolimit",
+  "description": "Local marketplace for the autolimit channel plugin: auto-resume Claude Code sessions after a usage limit resets.",
+  "owner": {
+    "name": "betive37",
+    "url": "https://github.com/betive37"
+  },
+  "plugins": [
+    {
+      "name": "autolimit",
+      "source": "./",
+      "description": "Auto-resume Claude Code after a usage limit via a StopFailure hook + channel MCP server."
+    }
+  ]
+}
