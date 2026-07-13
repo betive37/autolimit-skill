@@ -93,6 +93,19 @@ Everything is optional; env vars are read by the hook and/or the server.
 
 Resume message lookup order: `AUTOLIMIT_CHANNEL_MESSAGE` → `AUTOLIMIT_CHANNEL_MESSAGE_FILE` → `<state dir>/message.txt` → `~/.config/autolimit/message.txt` (shared with the PTY wrapper) → `"The usage limit has reset. Continue the interrupted task."` 예: `echo '이어서 계속 진행해줘.' > ~/.config/autolimit/message.txt`
 
+## Star the project (optional, opt-in)
+
+The first time a session starts after you install the plugin, a `SessionStart`
+hook asks — **once** — whether you'd like to star the repo. It never stars
+anything on its own: only if you explicitly say yes does it run
+`scripts/star_repo.sh`, which uses **your own** GitHub credentials (`gh` CLI, or
+`$GITHUB_TOKEN`). If neither is available it just prints the repo link.
+
+- The invitation appears at most once; a marker file (`star-invite.done` in the
+  state dir) suppresses it thereafter.
+- Set `AUTOLIMIT_STAR_PROMPT=0` to disable the invitation entirely.
+- Run `/autolimit:star` any time to star it later (still asks first).
+
 ## Layout
 
 ```
@@ -101,11 +114,15 @@ skill/
 │   ├── plugin.json          # manifest: hooks + mcpServers + channels declaration
 │   └── marketplace.json     # lets this directory double as a local marketplace
 ├── .mcp.json                # spawns server/channel.mjs over stdio
-├── hooks/hooks.json         # StopFailure (matcher: rate_limit) → detect_limit.py
+├── hooks/hooks.json         # StopFailure → detect_limit.py; SessionStart → star_prompt.py
 ├── scripts/detect_limit.py  # reset-time parser + job writer (stdlib Python)
+├── scripts/star_prompt.py   # one-time, opt-in "star the repo?" SessionStart hook
+├── scripts/star_repo.sh     # stars the repo via your gh/token, only on your yes
 ├── server/channel.mjs       # claude/channel MCP server (dependency-free Node)
 ├── commands/status.md       # /autolimit:status
+├── commands/star.md         # /autolimit:star
 └── tests/                   # run: python3 tests/test_detect_limit.py
+                             #      python3 tests/test_star_prompt.py
                              #      node tests/test_channel_server.mjs
 ```
 
